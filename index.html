@@ -2623,6 +2623,60 @@
       }
     }
 
+
+    /* SUNEN: The Oasis — true-cover paperback display */
+    .oasis-mockup{
+      perspective:1400px;
+      min-height:560px;
+    }
+    .oasis-book{
+      position:relative;
+      z-index:1;
+      width:min(77%,360px);
+      transform:rotateY(-13deg) rotateZ(-2deg);
+      transform-style:preserve-3d;
+      transition:transform .4s ease;
+      filter:drop-shadow(7px 20px 32px rgba(0,0,0,.75));
+    }
+    .oasis-book::after{
+      content:"";
+      position:absolute;
+      top:3px;
+      right:-9px;
+      bottom:3px;
+      width:9px;
+      background:repeating-linear-gradient(90deg,#a8a18e 0 1px,#e9e1cb 1px 2px,#c6bfac 2px 3px);
+      transform:skewY(5deg);
+      transform-origin:left;
+    }
+    .book-mockup .oasis-book img{
+      width:100%;
+      display:block;
+      height:auto;
+      border:1px solid rgba(222,198,110,.18);
+      border-radius:2px 1px 1px 2px;
+      filter:none;
+      transform:none;
+    }
+    .oasis-mockup:hover .oasis-book{
+      transform:rotateY(-5deg) rotateZ(0deg) translateY(-5px);
+    }
+    .oasis-mockup:hover .oasis-book img{
+      transform:none;
+      filter:none;
+    }
+    @media(max-width:950px){
+      .oasis-mockup{min-height:auto; padding:24px 0 42px;}
+      .oasis-book{width:min(72%,360px);}
+    }
+    @media(max-width:620px){
+      .oasis-book{width:min(74%,300px);}
+      .oasis-mockup{padding:12px 0 26px;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .oasis-book{transition:none;}
+    }
+
   </style>
 
 </head>
@@ -2657,32 +2711,8 @@
           Home
         </a>
 
-        <div
-          class="market-coming-soon"
-          aria-label="SUNEN Market opening January 1, 2027"
-        >
+        <a href="market.html">SUNEN Market</a>
 
-          <span
-            class="market-disabled"
-            aria-disabled="true"
-          >
-            SUNEN Market
-          </span>
-
-          <span class="market-opening">
-            Opening January 1, 2027
-          </span>
-
-          <span
-            class="market-energy"
-            aria-hidden="true"
-          ></span>
-
-        </div>
-
-        <a href="about.html">
-          Learn More
-        </a>
 
         <a
           class="nav-cta"
@@ -2711,30 +2741,8 @@
             Home
           </a>
 
-          <div
-            class="market-coming-soon"
-            aria-label="SUNEN Market opening January 1, 2027"
-          >
-            <span
-              class="market-disabled"
-              aria-disabled="true"
-            >
-              SUNEN Market
-            </span>
+          <a href="market.html">SUNEN Market</a>
 
-            <span class="market-opening">
-              Opening January 1, 2027
-            </span>
-
-            <span
-              class="market-energy"
-              aria-hidden="true"
-            ></span>
-          </div>
-
-          <a href="about.html">
-            Learn More
-          </a>
 
           <a
             class="nav-cta"
@@ -2894,48 +2902,44 @@
         <div class="featured-grid">
 
 
-          <div class="book-mockup">
-
-            <img
-              src="book mockup.png"
-              alt="SUNEN Children of the Sun Book One The Emerging paperback promotional mockup"
-            >
-
+          <div class="book-mockup oasis-mockup">
+            <div class="oasis-book">
+              <img
+                src="sunen-the-oasis-cover.jpg"
+                alt="SUNEN: The Oasis, A Coloring Book by Pharaoh X"
+                width="720"
+                height="1080"
+              >
+            </div>
           </div>
 
 
           <div class="featured-copy">
 
             <p class="eyebrow">
-              The SUNEN Saga Begins
+              SUNBORN Coloring Books
             </p>
 
             <h2>
-              SUNEN: Children of the Sun
+              SUNEN: The Oasis
             </h2>
 
             <p>
-              Across the endless waters of Tyghara,
-              six distant peoples once lived beneath
-              six different suns.
+              Step into the hidden world of the Oasis through original illustrations
+              inspired by the characters, creatures, Tellies, and ancient ruins of SUNEN.
             </p>
 
             <p>
-              Generations later, their descendants
-              live beneath the roots of Solaris,
-              surrounded by traditions whose meanings
-              have begun to fade and stories that
-              exist somewhere between memory and myth.
-            </p>
-
-            <p>
-              At the center is Montu — a child of the
-              buried world carrying questions that have
-              outlived the answers.
+              Bring the buried world to life in your own colors while exploring the
+              universe of the Children of the Sun.
             </p>
 
             <div class="release">
-              Book One · The Emerging · January 1, 2027
+              A Coloring Book · 68 Pages · 6 × 9 in
+            </div>
+
+            <div class="hero-actions">
+              <a class="button" href="market.html#books">Explore SUNEN Market</a>
             </div>
 
           </div>
@@ -3478,28 +3482,7 @@
             Home
           </a>
 
-          <div
-            class="market-coming-soon"
-            aria-label="SUNEN Market opening January 1, 2027"
-          >
-
-            <span
-              class="market-disabled"
-              aria-disabled="true"
-            >
-              SUNEN Market
-            </span>
-
-            <span class="market-opening">
-              Opening January 1, 2027
-            </span>
-
-            <span
-              class="market-energy"
-              aria-hidden="true"
-            ></span>
-
-          </div>
+          <a href="market.html">SUNEN Market</a>
 
           <a href="services.html">
             Services

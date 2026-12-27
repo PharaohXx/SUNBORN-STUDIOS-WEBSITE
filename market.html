@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore books, art prints, and merchandise from SUNEN and SUNBORN Studios.">
+  <title>SUNEN Market | SUNBORN Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#b79332;--gold-light:#dec66e;--ivory:#eee9dc;--muted:#a49a87;--line:rgba(183,147,50,.24);--emerald:#8ae6ad;--content:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:#010101;color:var(--ivory);font:500 19px/1.55 "Cormorant Garamond",Georgia,serif}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3,.brand,.nav,.label,.button,.status,.category-nav{font-family:"Cinzel",Georgia,serif}
+    a:focus-visible{outline:2px solid var(--emerald);outline-offset:5px}
+    .container{width:min(var(--content),calc(100% - 64px));margin:0 auto}
+    .site-header{background:#010101;border-bottom:1px solid var(--line)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:78px}
+    .brand{font-weight:700;font-size:.98rem;letter-spacing:.14em;color:var(--gold-light);line-height:1.2}
+    .brand span{display:block;color:#948979;font:500 .7rem/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.15em;text-transform:uppercase;margin-top:5px}
+    .nav{display:flex;gap:26px;align-items:center;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+    .nav a:hover,.nav a[aria-current]{color:var(--gold-light)}
+    .nav a[aria-current]{border-bottom:1px solid var(--gold);padding:10px 0}
+    .nav .subscribe{border:1px solid var(--line);padding:10px 15px;color:var(--gold-light)}
+    .hero{isolation:isolate;position:relative;min-height:365px;display:grid;align-items:end;padding:80px 0 54px;overflow:hidden;border-bottom:1px solid var(--line);background:#010101}
+    .hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1}
+    .hero::before{background:url("sunborn-about-vines-background.png") center 45%/cover no-repeat;opacity:.62}
+    .hero::after{background:linear-gradient(90deg,#020202 0%,rgba(0,0,0,.82) 35%,rgba(0,0,0,.25) 100%),linear-gradient(0deg,#010101 0%,transparent 65%)}
+    .label{font-size:.7rem;letter-spacing:.19em;color:var(--gold-light);text-transform:uppercase;font-weight:700}
+    h1{font-size:clamp(3rem,8vw,5.5rem);line-height:.99;letter-spacing:-.045em;color:var(--gold-light);margin:13px 0 18px}
+    .hero p{color:#d6cebe;max-width:580px;font-size:1.3rem}
+    .category-nav{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid var(--line);font-size:.74rem;text-transform:uppercase;letter-spacing:.13em}
+    .category-nav a{padding:17px 25px;color:var(--gold-light);border-right:1px solid var(--line)}
+    .category-nav a:hover{background:#160f04}
+    main section.catalog{padding:75px 0;border-bottom:1px solid var(--line)}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}
+    h2{color:var(--gold-light);font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.08;font-weight:600}
+    .section-heading p{font-size:1.07rem;color:var(--muted);max-width:440px}
+    .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+    .product{display:flex;flex-direction:column;background:linear-gradient(135deg,#0b0a07,#020202 65%);border:1px solid var(--line);min-width:0}
+    .product-image{min-height:370px;display:grid;place-items:center;padding:25px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(112,84,24,.2),transparent 70%),#050503;border-bottom:1px solid var(--line)}
+    .product-image img{max-height:330px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 15px 22px #000)}
+    .product-image .paperback{position:relative;width:min(185px,70%);transform:perspective(1000px) rotateY(-11deg) rotateZ(-1.5deg)}
+    .paperback img{width:100%;max-height:none}
+    .paperback::after{content:"";position:absolute;width:6px;top:3px;bottom:3px;right:-6px;background:repeating-linear-gradient(90deg,#e6dfc9 0 1px,#bbb5a4 1px 2px);transform:skewY(6deg)}
+    .product-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:27px 28px 30px}
+    .product-copy h3{color:var(--gold-light);font-size:1.48rem;line-height:1.24;margin:9px 0 12px}
+    .product-copy p{color:#c6beae;font-size:1.12rem;max-width:38ch}
+    .product-copy .details{font-size:.92rem;color:var(--muted);margin:13px 0 22px}
+    .button,.status{display:inline-flex;justify-content:center;align-items:center;min-height:47px;padding:11px 18px;font-size:.63rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--line);margin-top:auto}
+    .button{background:linear-gradient(135deg,#dbc469,#9b7720);color:#070501}
+    .button:hover{background:#ead688}
+    .status{color:var(--emerald);background:rgba(16,86,38,.12);border-color:rgba(138,230,173,.25)}
+    .future{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .category-card{position:relative;overflow:hidden;min-height:310px;display:flex;align-items:end;background:#080705;border:1px solid var(--line)}
+    .category-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+    .category-card.merch img{object-fit:contain;padding:35px;opacity:.65}
+    .category-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#030302 0%,rgba(0,0,0,.83) 24%,transparent 85%)}
+    .category-copy{position:relative;z-index:1;padding:30px;width:100%}
+    .category-copy h2{font-size:2.05rem;margin:7px 0}
+    .category-copy p{color:#c6beae;max-width:36ch;font-size:1.12rem}
+    .join{padding:62px 0;text-align:center;background:#030302}
+    .join p{color:var(--muted);margin:13px auto 24px;max-width:630px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:1rem}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .footer-inner strong{font-family:"Cinzel",Georgia,serif;color:var(--gold-light)}
+    .footer-inner a{color:var(--gold-light)}
+    @media(max-width:680px){
+      .container{width:calc(100% - 32px)}
+      .header-inner{padding:18px 0;flex-direction:column;align-items:flex-start;gap:15px}
+      .nav{width:100%;justify-content:space-between;gap:12px;font-size:.59rem}
+      .hero{min-height:300px;padding:52px 0 40px}
+      .hero::before{background-position:65% center}
+      .hero p{font-size:1.15rem}
+      .category-nav{justify-content:space-between;font-size:.65rem}
+      .category-nav a{padding:14px 12px;flex:1;text-align:center;border-right:0}
+      main section.catalog{padding:52px 0}
+      .section-heading{align-items:flex-start;flex-direction:column;gap:8px}
+      .books,.future{grid-template-columns:1fr;gap:19px}
+      .product-image{min-height:320px;padding:22px}
+      .product-image img{max-height:287px}
+      .product-copy{padding:22px 23px 25px}
+      .category-copy{padding:23px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">SUNBORN STUDIOS<span>Born of Light. Built for Legends.</span></a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="market.html" aria-current="page">SUNEN Market</a>
+        <a class="subscribe" href="index.html#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="label">The official SUNBORN storefront</p>
+        <h1>SUNEN Market</h1>
+        <p>Discover the books, artwork, and merchandise of the SUNEN universe.</p>
+      </div>
+    </section>
+    <div class="container">
+      <nav class="category-nav" aria-label="Market categories">
+        <a href="#books">Books</a>
+        <a href="#art-prints">Art Prints</a>
+        <a href="#merchandise">Merchandise</a>
+      </nav>
+    </div>
+    <section class="catalog" id="books">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Books</h2>
+          <p>Browse the books of SUNEN and visit Pharaoh X’s Amazon author page for release information.</p>
+        </div>
+        <div class="books">
+          <article class="product">
+            <div class="product-image"><img src="book mockup.png" alt="SUNEN: Children of the Sun — The Emerging book mockup"></div>
+            <div class="product-copy">
+              <span class="label">Fantasy novel</span>
+              <h3>SUNEN: Children of the Sun — The Emerging</h3>
+              <p>A generation born beneath the world above inherits fading memories, ancient bloodlines, and mysteries its elders can no longer explain.</p>
+              <div class="details">Book One · Planned release January 1, 2027</div>
+              <a class="button" href="https://www.amazon.com/stores/Darrius-Shaw/author/B0CV9L96XY?ref_=aufs_sr_oits_an_dsk&amp;pd_rd_w=5jZ3q&amp;content-id=amzn1.sym.623645cc-c333-456b-bea2-0eab5c23e9db%3Aamzn1.sym.623645cc-c333-456b-bea2-0eab5c23e9db&amp;pd_rd_wg=3Z5g3&amp;pd_rd_r=fca71fb8-0a56-472e-a125-1556661baba8&amp;shoppingPortalEnabled=true&amp;ccs_id=05fc3331-cfcf-4d5c-a74c-8d5f96f03cdf" target="_blank" rel="noopener noreferrer">View on Amazon</a>
+            </div>
+          </article>
+          <article class="product">
+            <div class="product-image"><div class="paperback"><img src="sunen-the-oasis-cover.jpg" width="720" height="1080" alt="SUNEN: The Oasis, A Coloring Book by Pharaoh X"></div></div>
+            <div class="product-copy">
+              <span class="label">Coloring book</span>
+              <h3>SUNEN: The Oasis</h3>
+              <p>Bring the underground sanctuary to life with illustrations inspired by the characters, Tellies, and landscapes of SUNEN.</p>
+              <div class="details">68 pages · 6 × 9 inch paperback</div>
+              <a class="button" href="https://www.amazon.com/stores/Darrius-Shaw/author/B0CV9L96XY?ref_=aufs_sr_oits_an_dsk&amp;pd_rd_w=5jZ3q&amp;content-id=amzn1.sym.623645cc-c333-456b-bea2-0eab5c23e9db%3Aamzn1.sym.623645cc-c333-456b-bea2-0eab5c23e9db&amp;pd_rd_wg=3Z5g3&amp;pd_rd_r=fca71fb8-0a56-472e-a125-1556661baba8&amp;shoppingPortalEnabled=true&amp;ccs_id=05fc3331-cfcf-4d5c-a74c-8d5f96f03cdf" target="_blank" rel="noopener noreferrer">View on Amazon</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="catalog" aria-label="Art prints and merchandise">
+      <div class="container future">
+        <article class="category-card" id="art-prints">
+          <img src="sunen-oasis-ensemble.png" alt="" loading="lazy">
+          <div class="category-copy">
+            <span class="label">Coming Soon</span>
+            <h2>Art Prints</h2>
+            <p>Original illustrations and visual worlds from SUNEN.</p>
+          </div>
+        </article>
+        <article class="category-card merch" id="merchandise">
+          <img src="Main logo.png" alt="" loading="lazy">
+          <div class="category-copy">
+            <span class="label">Coming Soon</span>
+            <h2>Merchandise</h2>
+            <p>Wear the light. Discover future SUNBORN merchandise.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="join">
+      <div class="container">
+        <h2>Stay Connected</h2>
+        <p>Subscribe to SUNBORN Studios for new book releases, art drops, and market announcements.</p>
+        <a class="button" href="index.html#subscribe">Subscribe for Updates</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <strong>SUNBORN STUDIOS</strong>
+      <span>© 2026 SUNBORN Studios. All rights reserved.</span>
+      <a href="mailto:info@sunbornstudios.net">info@sunbornstudios.net</a>
+    </div>
+  </footer>
+</body>
+</html>
