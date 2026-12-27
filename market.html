@@ -46,6 +46,7 @@
     .product-image img{max-height:330px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 15px 22px #000)}
     .product-image .paperback{position:relative;width:min(185px,70%);transform:perspective(1000px) rotateY(-11deg) rotateZ(-1.5deg)}
     .paperback img{width:100%;max-height:none}
+    .paperback.novel::after{width:10px;right:-10px}
     .paperback::after{content:"";position:absolute;width:6px;top:3px;bottom:3px;right:-6px;background:repeating-linear-gradient(90deg,#e6dfc9 0 1px,#bbb5a4 1px 2px);transform:skewY(6deg)}
     .product-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:27px 28px 30px}
     .product-copy h3{color:var(--gold-light);font-size:1.48rem;line-height:1.24;margin:9px 0 12px}
@@ -124,7 +125,7 @@
         </div>
         <div class="books">
           <article class="product">
-            <div class="product-image"><img src="book mockup.png" alt="SUNEN: Children of the Sun — The Emerging book mockup"></div>
+            <div class="product-image"><div class="paperback novel"><img src="sunen-the-emerging-final-cover.jpg" width="710" height="1040" alt="SUNEN: Children of the Sun, Book One — The Emerging, by Darrius L. Shaw"></div></div>
             <div class="product-copy">
               <span class="label">Fantasy novel</span>
               <h3>SUNEN: Children of the Sun — The Emerging</h3>
