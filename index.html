@@ -1574,7 +1574,7 @@
 
       overflow:hidden;
 
-      min-height:565px;
+      min-height:0;
 
       border:
         1px solid rgba(183,147,50,.13);
@@ -1611,7 +1611,7 @@
     .character-image{
       position:relative;
 
-      height:365px;
+      aspect-ratio:2 / 3;
 
       overflow:hidden;
 
@@ -1625,50 +1625,14 @@
     }
 
 
-    .character-image::after{
-      content:"";
-
-      position:absolute;
-      inset:0;
-
-      pointer-events:none;
-
-      background:
-        linear-gradient(
-          180deg,
-          rgba(0,0,0,.04) 0%,
-          rgba(0,0,0,.08) 55%,
-          rgba(0,0,0,.92) 100%
-        );
-    }
-
-
     .character-image img{
+      display:block;
       width:100%;
       height:100%;
 
-      object-fit:cover;
+      object-fit:contain;
 
-      object-position:center top;
-
-      filter:
-        brightness(.83)
-        contrast(1.06);
-
-      transition:
-        transform .55s ease,
-        filter .55s ease;
-    }
-
-
-    .character-card:hover
-    .character-image img{
-      transform:
-        scale(1.025);
-
-      filter:
-        brightness(.98)
-        contrast(1.07);
+      object-position:center;
     }
 
 
@@ -1703,17 +1667,18 @@
     }
 
 
-    .character-origin{
-      color:#7f682b;
+    .character-copy .character-origin{
+      color:#b29a61;
+      padding-right:40px;
 
       font-family:
         "Cinzel",
         Georgia,
         serif;
 
-      font-size:.59rem;
+      font-size:.68rem;
       font-weight:600;
-      letter-spacing:.17em;
+      letter-spacing:.09em;
       text-transform:uppercase;
     }
 
@@ -2432,10 +2397,6 @@
       }
 
 
-      .character-image{
-        height:345px;
-      }
-
 
       .founder-section{
         padding:85px 0;
@@ -3032,260 +2993,208 @@
 
 
           <article class="character-card featured-character">
-
             <div class="character-image">
-
               <img
-                src="Montu.png"
+                src="character-montu.jpg"
                 alt="Montu from SUNEN"
+                width="687"
+                height="1032"
+                loading="lazy"
+                decoding="async"
               >
-
             </div>
 
             <div class="character-copy">
-
-              <span class="character-number">
-                01
-              </span>
-
-              <p class="character-origin">
-                Solaris Clan · 16 Blooms
-              </p>
-
-              <h3>
-                Montu
-              </h3>
-
-              <p>
-                A son of the buried generation,
-                carrying questions far older than
-                himself.
-              </p>
-
+              <span class="character-number" aria-hidden="true">01</span>
+              <p class="character-origin">Solaris Clan · 16 Blooms</p>
+              <h3>Montu</h3>
+              <p>A son of the buried generation, carrying questions far older than himself.</p>
             </div>
-
           </article>
 
 
-
           <article class="character-card">
-
             <div class="character-image">
-
               <img
-                src="Jhaset.png"
+                src="character-jhaset.jpg"
                 alt="Jhaset from SUNEN"
+                width="686"
+                height="1031"
+                loading="lazy"
+                decoding="async"
               >
-
             </div>
 
             <div class="character-copy">
-
-              <span class="character-number">
-                02
-              </span>
-
-              <p class="character-origin">
-                Olamar Clan · 16 Blooms
-              </p>
-
-              <h3>
-                Jhaset
-              </h3>
-
-              <p>
-                A steadfast voice among the children
-                of the Oasis, bound to Montu by
-                history and trust.
-              </p>
-
+              <span class="character-number" aria-hidden="true">02</span>
+              <p class="character-origin">Olamar Clan · 16 Blooms</p>
+              <h3>Jhaset</h3>
+              <p>A steadfast voice among the children of the Oasis, bound to Montu by history and trust.</p>
             </div>
-
           </article>
 
 
-
           <article class="character-card">
-
             <div class="character-image">
-
               <img
-                src="Dakhari.png"
-                alt="Dakhari from SUNEN"
+                src="character-dakhari-onyaa.jpg"
+                alt="Da’Khari and Onyaa from SUNEN"
+                width="687"
+                height="1034"
+                loading="lazy"
+                decoding="async"
               >
-
             </div>
 
             <div class="character-copy">
-
-              <span class="character-number">
-                03
-              </span>
-
-              <p class="character-origin">
-                Solaris Clan · 66 Blooms
-              </p>
-
-              <h3>
-                Dakhari
-              </h3>
-
-              <p>
-                One of the few who still remembers
-                the earliest days of the Oasis and
-                the silence surrounding them.
-              </p>
-
+              <span class="character-number" aria-hidden="true">03</span>
+              <p class="character-origin">Da’Khari: Solaris Clan · 66 Blooms<br>Onyaa: Mhalamer Clan · Bloom Age Unknown</p>
+              <h3>Da’Khari &amp; Onyaa</h3>
+              <p>Da’Khari remembers the earliest days of the Oasis; Onyaa is deeply tied to its memory and the losses that shaped those who remained.</p>
             </div>
-
           </article>
 
 
-
           <article class="character-card">
-
             <div class="character-image">
-
               <img
-                src="Onyaa.png"
-                alt="Onyaa from SUNEN"
-              >
-
-            </div>
-
-            <div class="character-copy">
-
-              <span class="character-number">
-                04
-              </span>
-
-              <p class="character-origin">
-                Mhalamer Clan · Bloom Age Unknown
-              </p>
-
-              <h3>
-                Onyaa
-              </h3>
-
-              <p>
-                A life deeply tied to the memory
-                of the Oasis and the losses that
-                shaped those who remained.
-              </p>
-
-            </div>
-
-          </article>
-
-
-
-          <article class="character-card">
-
-            <div class="character-image">
-
-              <img
-                src="twins.png"
+                src="character-tekha-rekha.jpg"
                 alt="Tekha and Rekha from SUNEN"
+                width="686"
+                height="1031"
+                loading="lazy"
+                decoding="async"
               >
-
             </div>
 
             <div class="character-copy">
-
-              <span class="character-number">
-                05
-              </span>
-
-              <p class="character-origin">
-                Solaris Clan · 10 Blooms
-              </p>
-
-              <h3>
-                Tekha & Rekha
-              </h3>
-
-              <p>
-                Montu's younger twin sisters,
-                born into a world of questions
-                no elder can fully answer.
-              </p>
-
+              <span class="character-number" aria-hidden="true">04</span>
+              <p class="character-origin">Solaris Clan · 10 Blooms</p>
+              <h3>Tekha &amp; Rekha</h3>
+              <p>Montu’s younger twin sisters, born into a world of questions no elder can fully answer.</p>
             </div>
-
           </article>
 
 
-
           <article class="character-card">
-
             <div class="character-image">
-
               <img
-                src="Jerikho.png"
+                src="character-jerikho.jpg"
                 alt="Jerikho from SUNEN"
+                width="687"
+                height="1032"
+                loading="lazy"
+                decoding="async"
               >
-
             </div>
 
             <div class="character-copy">
-
-              <span class="character-number">
-                06
-              </span>
-
-              <p class="character-origin">
-                Olamar Clan · 18 Blooms
-              </p>
-
-              <h3>
-                Jerikho
-              </h3>
-
-              <p>
-                Two Blooms older than Montu,
-                Jerikho stands at the edge of
-                pride, anger, and buried truth.
-              </p>
-
+              <span class="character-number" aria-hidden="true">05</span>
+              <p class="character-origin">Olamar Clan · 18 Blooms</p>
+              <h3>Jerikho</h3>
+              <p>Two Blooms older than Montu, Jerikho stands at the edge of pride, anger, and buried truth.</p>
             </div>
-
           </article>
 
 
-
           <article class="character-card">
-
             <div class="character-image">
-
               <img
-                src="agu.png"
-                alt="The AGU elders from SUNEN"
+                src="character-luka-heru.jpg"
+                alt="Luka and Heru from SUNEN"
+                width="687"
+                height="1032"
+                loading="lazy"
+                decoding="async"
               >
-
             </div>
 
             <div class="character-copy">
+              <span class="character-number" aria-hidden="true">06</span>
+              <h3>Luka &amp; Heru</h3>
+              <p>Sharing food and a book in the quiet of the Oasis.</p>
+            </div>
+          </article>
 
-              <span class="character-number">
-                07
-              </span>
 
-              <p class="character-origin">
-                Six Clans · Elder Generation
-              </p>
-
-              <h3>
-                The AGU
-              </h3>
-
-              <p>
-                Six elders representing the clans
-                of Solaris, Olamar, Kush, Tyghan,
-                Mhalamer, and Volero.
-              </p>
-
+          <article class="character-card">
+            <div class="character-image">
+              <img
+                src="character-onetta.jpg"
+                alt="Onetta from SUNEN"
+                width="686"
+                height="1031"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
 
+            <div class="character-copy">
+              <span class="character-number" aria-hidden="true">07</span>
+              <h3>Onetta</h3>
+              <p>A joyful presence among the ancient halls of the Oasis.</p>
+            </div>
+          </article>
+
+
+          <article class="character-card">
+            <div class="character-image">
+              <img
+                src="character-seti.jpg"
+                alt="Seti from SUNEN"
+                width="691"
+                height="1037"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <div class="character-copy">
+              <span class="character-number" aria-hidden="true">08</span>
+              <h3>Seti</h3>
+              <p>Among the root-covered passageways of the buried world.</p>
+            </div>
+          </article>
+
+
+          <article class="character-card">
+            <div class="character-image">
+              <img
+                src="character-chi.jpg"
+                alt="Chi from SUNEN"
+                width="666"
+                height="1001"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <div class="character-copy">
+              <span class="character-number" aria-hidden="true">09</span>
+              <h3>Chi</h3>
+              <p>Offering care and comfort in the Oasis.</p>
+            </div>
+          </article>
+
+
+          <article class="character-card">
+            <div class="character-image">
+              <img
+                src="character-agu.jpg"
+                alt="The AGU elders from SUNEN"
+                width="666"
+                height="1001"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <div class="character-copy">
+              <span class="character-number" aria-hidden="true">10</span>
+              <p class="character-origin">Six Clans · Elder Generation</p>
+              <h3>The AGU</h3>
+              <p>Six elders representing the clans of Solaris, Olamar, Kush, Tyghan, Mhalamer, and Volero.</p>
+            </div>
           </article>
 
 
