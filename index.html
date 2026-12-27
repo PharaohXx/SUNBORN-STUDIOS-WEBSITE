@@ -2623,6 +2623,60 @@
       }
     }
 
+
+    /* SUNEN: The Emerging — true-cover paperback display */
+    .emerging-mockup{
+      perspective:1400px;
+      min-height:560px;
+    }
+    .emerging-book{
+      position:relative;
+      z-index:1;
+      width:min(77%,360px);
+      transform:rotateY(-13deg) rotateZ(-2deg);
+      transform-style:preserve-3d;
+      transition:transform .4s ease;
+      filter:drop-shadow(7px 20px 32px rgba(0,0,0,.75));
+    }
+    .emerging-book::after{
+      content:"";
+      position:absolute;
+      top:3px;
+      right:-15px;
+      bottom:3px;
+      width:15px;
+      background:repeating-linear-gradient(90deg,#a8a18e 0 1px,#e9e1cb 1px 2px,#c6bfac 2px 3px);
+      transform:skewY(5deg);
+      transform-origin:left;
+    }
+    .book-mockup .emerging-book img{
+      width:100%;
+      display:block;
+      height:auto;
+      border:1px solid rgba(222,198,110,.18);
+      border-radius:2px 1px 1px 2px;
+      filter:none;
+      transform:none;
+    }
+    .emerging-mockup:hover .emerging-book{
+      transform:rotateY(-5deg) rotateZ(0deg) translateY(-5px);
+    }
+    .emerging-mockup:hover .emerging-book img{
+      transform:none;
+      filter:none;
+    }
+    @media(max-width:950px){
+      .emerging-mockup{min-height:auto; padding:24px 0 42px;}
+      .emerging-book{width:min(72%,360px);}
+    }
+    @media(max-width:620px){
+      .emerging-book{width:min(74%,300px);}
+      .emerging-mockup{padding:12px 0 26px;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .emerging-book{transition:none;}
+    }
+
   </style>
 
 </head>
@@ -2657,32 +2711,8 @@
           Home
         </a>
 
-        <div
-          class="market-coming-soon"
-          aria-label="SUNEN Market opening January 1, 2027"
-        >
+        <a href="market.html">SUNEN Market</a>
 
-          <span
-            class="market-disabled"
-            aria-disabled="true"
-          >
-            SUNEN Market
-          </span>
-
-          <span class="market-opening">
-            Opening January 1, 2027
-          </span>
-
-          <span
-            class="market-energy"
-            aria-hidden="true"
-          ></span>
-
-        </div>
-
-        <a href="about.html">
-          Learn More
-        </a>
 
         <a
           class="nav-cta"
@@ -2711,30 +2741,8 @@
             Home
           </a>
 
-          <div
-            class="market-coming-soon"
-            aria-label="SUNEN Market opening January 1, 2027"
-          >
-            <span
-              class="market-disabled"
-              aria-disabled="true"
-            >
-              SUNEN Market
-            </span>
+          <a href="market.html">SUNEN Market</a>
 
-            <span class="market-opening">
-              Opening January 1, 2027
-            </span>
-
-            <span
-              class="market-energy"
-              aria-hidden="true"
-            ></span>
-          </div>
-
-          <a href="about.html">
-            Learn More
-          </a>
 
           <a
             class="nav-cta"
@@ -2894,13 +2902,15 @@
         <div class="featured-grid">
 
 
-          <div class="book-mockup">
-
-            <img
-              src="book mockup.png"
-              alt="SUNEN Children of the Sun Book One The Emerging paperback promotional mockup"
-            >
-
+          <div class="book-mockup emerging-mockup">
+            <div class="emerging-book">
+              <img
+                src="sunen-the-emerging-final-cover.jpg"
+                alt="SUNEN: Children of the Sun, Book One — The Emerging, by Darrius L. Shaw"
+                width="710"
+                height="1040"
+              >
+            </div>
           </div>
 
 
@@ -2936,6 +2946,10 @@
 
             <div class="release">
               Book One · The Emerging · January 1, 2027
+            </div>
+
+            <div class="hero-actions">
+              <a class="button" href="market.html#books">Explore SUNEN Market</a>
             </div>
 
           </div>
@@ -3478,28 +3492,7 @@
             Home
           </a>
 
-          <div
-            class="market-coming-soon"
-            aria-label="SUNEN Market opening January 1, 2027"
-          >
-
-            <span
-              class="market-disabled"
-              aria-disabled="true"
-            >
-              SUNEN Market
-            </span>
-
-            <span class="market-opening">
-              Opening January 1, 2027
-            </span>
-
-            <span
-              class="market-energy"
-              aria-hidden="true"
-            ></span>
-
-          </div>
+          <a href="market.html">SUNEN Market</a>
 
           <a href="services.html">
             Services
