@@ -1,33 +1,42 @@
 // SUNBORN SAGAS 3.0.1. Stable graphics profiles, dedicated artwork and light-weight enemies.
 const releaseProfiles=Object.freeze({
- low:{mobile:1250000,desktop:2100000,dpr:1,particles:74,fx:0.4},
- medium:{mobile:2600000,desktop:4200000,dpr:1.5,particles:150,fx:0.7},
- high:{mobile:5100000,desktop:8400000,dpr:3,particles:250,fx:1},
- ultra:{mobile:8400000,desktop:12500000,dpr:3,particles:360,fx:1}
+ low:{mobile:750000,desktop:2100000,dpr:1,particles:74,fx:0.4},
+ medium:{mobile:1600000,desktop:4200000,dpr:1.5,particles:150,fx:0.7},
+ high:{mobile:3400000,desktop:8400000,dpr:2,particles:250,fx:1},
+ ultra:{mobile:6300000,desktop:12500000,dpr:3,particles:360,fx:1}
 });
-let releaseQuality='high',releaseFXBudget=1,releaseLastPaint=-1,releaseFps=60,releaseFrames=0,releaseSeconds=0;
-try{const saved=localStorage.getItem('sunbornGraphicsQuality');if(releaseProfiles[saved])releaseQuality=saved}catch{}
-function releaseGraphicsProfile(){return releaseProfiles[releaseQuality]}
-function releaseParticleBudget(){return Math.max(55,Math.floor(releaseGraphicsProfile().particles*releaseFXBudget))}
+const releaseMobile=matchMedia('(pointer: coarse), (hover: none) and (max-width: 1200px)').matches;
+let releaseQuality='auto',releaseFXBudget=1,releaseLastPaint=-1,releaseFps=60,releaseFrames=0,releaseSeconds=0,releaseFastWindows=0;
+try{const saved=localStorage.getItem('sunbornGraphicsQuality');if(saved==='auto'||releaseProfiles[saved])releaseQuality=saved}catch{}
+function releaseGraphicsProfile(){return releaseProfiles[releaseQuality==='auto'?(releaseMobile?'medium':'high'):releaseQuality]}
+function releaseParticleBudget(){return Math.max(45,Math.floor(releaseGraphicsProfile().particles*releaseFXBudget))}
 function setReleaseQuality(value){
- if(!releaseProfiles[value])return false;releaseQuality=value;releaseFXBudget=1;
+ if(value!=='auto'&&!releaseProfiles[value])return false;
+ releaseQuality=value;releaseFXBudget=1;renderQuality=1;releaseFrames=releaseSeconds=releaseFastWindows=0;
  const select=$('graphicsQuality');if(select)select.value=value;
  try{localStorage.setItem('sunbornGraphicsQuality',value)}catch{}
  resize();return true;
 }
 const releaseQualitySelect=$('graphicsQuality');if(releaseQualitySelect){releaseQualitySelect.value=releaseQuality;releaseQualitySelect.onchange=()=>setReleaseQuality(releaseQualitySelect.value)}
 function releaseSkipFrame(now){
- const gap=['ready','pause','over'].includes(mode)?95:releaseQuality==='low'?31:0;
+ const gap=['ready','pause','over'].includes(mode)?95:releaseQuality==='low'?30:0;
  if(gap&&now-releaseLastPaint<gap&&now>=releaseLastPaint)return true;
  releaseLastPaint=now;return false;
 }
-// Reduce decorative particles before touching screen resolution. Physics stays at 60 Hz.
+// Monitor display-frame cadence, including frames deliberately skipped by the Low profile.
+// Only Auto adapts canvas resolution; explicit user selections remain stable.
 trackVisualPerformance=function(dt){
- if(!['play','journey'].includes(mode)||dt<=0||dt>.2){releaseSeconds=releaseFrames=0;return}
- releaseFrames++;releaseSeconds+=dt;if(releaseSeconds<2.25)return;
+ if(!['play','journey'].includes(mode)||dt<=0||dt>.25){releaseSeconds=releaseFrames=releaseFastWindows=0;return}
+ releaseFrames++;releaseSeconds+=dt;if(releaseSeconds<3)return;
  releaseFps=releaseFrames/releaseSeconds;releaseFrames=releaseSeconds=0;
- if(releaseFps<40)releaseFXBudget=Math.max(.34,releaseFXBudget*.75);
- else if(releaseFps>54)releaseFXBudget=Math.min(1,releaseFXBudget+.12);
+ const old=renderQuality;
+ if(releaseFps<42){
+  releaseFXBudget=Math.max(.36,releaseFXBudget*.82);releaseFastWindows=0;
+  if(releaseQuality==='auto')renderQuality=Math.max(.62,renderQuality*.86);
+ }else if(releaseFps>55){
+  if(++releaseFastWindows>=3){releaseFXBudget=Math.min(1,releaseFXBudget+.12);if(releaseQuality==='auto')renderQuality=Math.min(1,renderQuality+.08);releaseFastWindows=0}
+ }else releaseFastWindows=0;
+ if(Math.abs(old-renderQuality)>.01)resize();
 };
 const releaseEnemyArt=new Image();releaseEnemyArt.src='assets/ammatari-combat.webp';
 const releaseEnemyInfo={"width":1247,"frames":[[[14,38,256,262,128,261],[320,61,284,233,142,232],[623,59,312,234,156,233],[935,78,310,219,155,218]],[[15,387,276,167,138,166],[317,394,291,152,145,151],[624,389,311,167,155,166],[935,400,306,148,153,147]],[[30,646,229,299,114,298],[341,672,242,223,121,222],[658,632,277,265,138,264],[935,673,296,224,148,223]],[[10,945,301,286,150,285],[311,1003,312,192,156,191],[623,1019,312,203,156,202],[935,991,303,232,151,231]]]};

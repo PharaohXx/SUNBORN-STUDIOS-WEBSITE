@@ -1,0 +1,42 @@
+/* SUNBORN SAGAS 3.0.2 • independent, unrotated game surface. */
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#gameShell{position:relative;width:100%;height:100vh;height:100dvh;isolation:isolate}
+#gameShell:fullscreen{width:100%;height:100%}
+#gameShell:-webkit-full-screen{width:100%;height:100%}
+#gameShell .arena{touch-action:auto}
+#gameShell .arena.combat-live{touch-action:none}
+#gameShell canvas{touch-action:none}
+#guardianMenu{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#guardianMenu input,#guardianMenu select{font-size:16px!important}
+#installGame{color:#e9cf8e;border:1px solid #bb9b5c66;background:#07160d;padding:8px 13px;font:700 11px Arial,sans-serif;letter-spacing:.09em;cursor:pointer}
+#rotatePrompt,#installHelp{position:absolute;inset:0;z-index:100;display:grid;place-items:center;overflow:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 24%,#1e3f2c,#07120d 65%);text-align:center;touch-action:pan-y}
+#installHelp{z-index:110;background:#06110eef}
+.orientation-card{width:min(100%,400px);margin:auto;padding:20px;display:grid;gap:13px;justify-items:center;color:#f4ebd1;border:1px solid #bca36a;background:#0a1c14;box-shadow:0 16px 50px #0008}
+.orientation-icon{font:700 56px/1 Georgia,serif;color:#e8cf91}
+.orientation-card h1,.orientation-card h2{font:700 clamp(20px,5vw,29px)/1.1 Georgia,serif;color:#f0d69a;margin:0}
+.orientation-card p{font:400 15px/1.5 Arial,sans-serif;color:#c9d6c7;margin:0}
+.orientation-card button,.orientation-card a{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:9px 13px;text-decoration:none;border:1px solid #bca36a;background:#152b20;color:#f6e5b7;font:700 12px/1.2 Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+#landscapeFullscreen,#closeInstallHelp{background:#e0c081;color:#0a2014}
+#installHelp[hidden],#rotatePrompt[hidden],#installGame[hidden],#installFromRotate[hidden],#landscapeFullscreen[hidden]{display:none!important}
+body.orientation-blocked #gameStage{visibility:hidden}
+body.game-installed #fullscreen,body.game-installed #expandArena{display:none!important}
+/* Device cutouts and very short landscape viewports must not cover the controls. */
+#cinema .intro-copy{margin-left:max(24px,env(safe-area-inset-left),5.5vw)}
+#cinema .intro-footer{left:max(22px,env(safe-area-inset-left));right:max(22px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+#overlay{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.mobile-game #gameStage{--touch-edge:max(8px,env(safe-area-inset-bottom));--right-edge:max(12px,env(safe-area-inset-right));--left-edge:max(12px,env(safe-area-inset-left))}
+@media(orientation:landscape) and (max-height:400px){
+ .mobile-game #gameStage{--act:clamp(38px,12.5vmin,52px);--act-gap:5px;--pad-size:clamp(82px,25vmin,110px)}
+ .mobile-game #touchMovementExtras{gap:5px;bottom:calc(var(--touch-edge) + var(--pad-size) + 5px)}
+ .mobile-game #touchMovementExtras button{width:40px;height:40px}
+ .mobile-game #pause,.mobile-game #expandArena{width:40px;height:40px}
+ #cinema .intro-copy{max-width:48%}
+ #cinema .intro-actions{gap:5px}
+ #cinema .intro-actions button{min-height:36px;font-size:10px}
+ .mobile-game #guardianMenu{max-height:100%}
+}
+@media(orientation:landscape) and (max-height:310px){
+ .mobile-game #gameStage{--act:clamp(34px,12vmin,42px);--pad-size:78px;--act-gap:4px}
+ .mobile-game .hud #lives,.mobile-game .hud #score,.mobile-game .hud #hpText{font-size:8px}
+ .mobile-game #gameStage #powerStatus{display:none}
+}

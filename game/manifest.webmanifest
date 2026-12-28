@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "SUNBORN SAGAS",
+  "short_name": "SUNBORN SAGAS",
+  "description": "Defend the last light in the SUNEN universe.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "landscape",
+  "background_color": "#070e0b",
+  "theme_color": "#070e0b",
+  "icons": [
+    {
+      "src": "assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
