@@ -44,6 +44,11 @@ body.game-active>header,body.game-active>main,body.game-active>footer{display:no
 #game-player:fullscreen,#game-player:-webkit-full-screen{inset:0;width:100vw;height:100vh;height:100dvh;background:#020906}
 #game-player iframe{display:block;width:100%;height:100%;border:0;background:#020906;margin:0;padding:0}
 
+
+/* On handheld devices, guarantee a landscape game surface even without Orientation Lock. */
+#game-player .game-view{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#game-player.landscape-rotate .game-view{inset:auto;left:50%;top:50%;width:var(--landscape-width);height:var(--landscape-height);transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;max-width:none;max-height:none}
+
 </style>
 </head>
 <body>
@@ -70,8 +75,8 @@ body.game-active>header,body.game-active>main,body.game-active>footer{display:no
       </div>
       
     </div>
-    <div class="game-toolbar"><p>Keyboard, touch controls and compatible Xbox controllers.</p><a href="game/index.html" target="_blank" rel="noopener">Open in a separate game tab ↗</a></div>
-    <p class="game-notes">For the best experience, use landscape on mobile. Game progress and leaderboard scores are stored locally on your device.</p>
+    <div class="game-toolbar"><p>Keyboard, touch controls and compatible Xbox controllers.</p><a href="entertainment.html?play=1" target="_blank" rel="noopener">Open in a separate game tab ↗</a></div>
+    <p class="game-notes">On mobile, the game opens in landscape. Game progress and leaderboard scores are stored locally on your device.</p>
     <noscript><p>Please enable JavaScript to play. Learn about SUNBORN SAGAS below.</p></noscript>
   </section>
   <section class="chapter" id="creation">
@@ -115,21 +120,65 @@ body.game-active>header,body.game-active>main,body.game-active>footer{display:no
   </section>
 </main>
 <footer><div class="container footer-inner"><strong>SUNBORN STUDIOS</strong><span>© 2026 SUNBORN Studios. All rights reserved.</span><a href="mailto:info@sunbornstudios.net">info@sunbornstudios.net</a></div></footer>
-<section id="game-player" aria-label="SUNBORN SAGAS immersive game player" hidden><iframe id="game-frame" title="SUNBORN SAGAS 3.0.1 playable game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></section>
+<section id="game-player" aria-label="SUNBORN SAGAS immersive game player" hidden><div class="game-view"><iframe id="game-frame" title="SUNBORN SAGAS 3.0.1 playable game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></div></section>
 <script>
 const playButton=document.getElementById('play-game');
 const gamePlayer=document.getElementById('game-player');
 const gameFrame=document.getElementById('game-frame');
-let gameActive=false,previousScroll=0;
+let gameActive=false,previousScroll=0,handheld=false,landscapeLockPending=null,landscapeLocked=false,orientationGeneration=0;
+function isHandheld(){
+ const n=navigator,u=n.userAgent||'';
+ return Boolean(n.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile|Silk/i.test(u)||(n.maxTouchPoints>1&&/Macintosh/i.test(u))||(n.maxTouchPoints>0&&matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<=1024));
+}
 function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
-function notifyGameFullscreen(){if(gameActive&&gameFrame.contentWindow)gameFrame.contentWindow.postMessage({type:'sunborn-fullscreen-state'},location.origin)}
+function syncGameLandscape(){
+ if(!gameActive)return;
+ const width=gamePlayer.clientWidth,height=gamePlayer.clientHeight;
+ if(width<1||height<1)return;
+ const rotate=handheld&&height>width;
+ gamePlayer.classList.toggle('landscape-rotate',rotate);
+ if(rotate){
+  if(gamePlayer.style.getPropertyValue('--landscape-width')!==height+'px')gamePlayer.style.setProperty('--landscape-width',height+'px');
+  if(gamePlayer.style.getPropertyValue('--landscape-height')!==width+'px')gamePlayer.style.setProperty('--landscape-height',width+'px');
+ }
+}
+function requestLandscape(){
+ syncGameLandscape();
+ if(!gameActive||!handheld||landscapeLocked||landscapeLockPending||typeof screen.orientation?.lock!=='function')return Promise.resolve();
+ const generation=orientationGeneration;
+ // Native orientation locking is permitted only on some handheld browser/fullscreen combinations.
+ let request;
+ try{request=screen.orientation.lock('landscape')}catch{return Promise.resolve()}
+ landscapeLockPending=Promise.resolve(request).then(()=>{
+  if(!gameActive||generation!==orientationGeneration){if(!gameActive)try{screen.orientation.unlock?.()}catch{};return}
+  landscapeLocked=true;
+ }).catch(()=>{}).finally(()=>{
+  if(generation===orientationGeneration){landscapeLockPending=null;syncGameLandscape()}
+ });
+ return landscapeLockPending;
+}
+function releaseLandscape(){
+ orientationGeneration++;landscapeLockPending=null;landscapeLocked=false;
+ if(handheld)try{screen.orientation?.unlock?.()}catch{}
+ gamePlayer.classList.remove('landscape-rotate');
+}
+function notifyGameFullscreen(){
+ if(!gameActive)return;
+ syncGameLandscape();
+ if(fullscreenElement())requestLandscape();
+ else if(landscapeLocked){landscapeLocked=false;try{screen.orientation?.unlock?.()}catch{}}
+ if(gameFrame.contentWindow)gameFrame.contentWindow.postMessage({type:'sunborn-fullscreen-state'},location.origin);
+}
 window.enterSunbornFullscreen=function(){
- if(!gameActive||fullscreenElement())return Promise.resolve();
+ if(!gameActive)return Promise.resolve();
+ if(fullscreenElement())return requestLandscape();
+ let result;
  try{
   const request=gamePlayer.requestFullscreen||gamePlayer.webkitRequestFullscreen;
-  if(!request)return Promise.resolve();
-  return Promise.resolve(request.call(gamePlayer)).catch(()=>{});
- }catch{return Promise.resolve()}
+  if(request)result=request.call(gamePlayer);
+ }catch{}
+ // Request native fullscreen immediately on the user's gesture; lock orientation after it settles.
+ return Promise.resolve(result).catch(()=>{}).then(()=>requestLandscape());
 };
 window.exitSunbornFullscreen=function(){
  const element=fullscreenElement();
@@ -139,31 +188,43 @@ window.exitSunbornFullscreen=function(){
   return exit?Promise.resolve(exit.call(document)).catch(()=>{}):Promise.resolve();
  }catch{return Promise.resolve()}
 };
-function launchGame(){
+function launchGame(requestNative=true){
  if(gameActive)return;
  previousScroll=window.scrollY;
+ handheld=isHandheld();
+ orientationGeneration++;
  gameActive=true;
  gamePlayer.hidden=false;
  document.body.classList.add('game-active');
+ // Size the iframe as landscape before it loads, even when the outer phone is portrait.
+ syncGameLandscape();
  gameFrame.src='game/index.html';
- // Request immediately in this real Play gesture, not after the frame loads.
- window.enterSunbornFullscreen();
+ if(requestNative)window.enterSunbornFullscreen();
+ else requestLandscape();
 }
 async function leaveGame(){
  if(!gameActive)return;
+ releaseLandscape();
  await window.exitSunbornFullscreen();
- gameActive=false;gameFrame.src='about:blank';gamePlayer.hidden=true;
+ gameActive=false;gameFrame.src='about:blank';gamePlayer.hidden=true;gamePlayer.classList.remove('landscape-rotate');
  document.body.classList.remove('game-active');
+ const url=new URL(location.href);
+ if(url.searchParams.has('play')){url.searchParams.delete('play');history.replaceState(null,'',url.href)}
  window.scrollTo(0,previousScroll);playButton.focus({preventScroll:true});
 }
-playButton.addEventListener('click',launchGame);
-gameFrame.addEventListener('load',()=>{if(gameActive){gameFrame.focus();notifyGameFullscreen()}});
+playButton.addEventListener('click',()=>launchGame(true));
+gameFrame.addEventListener('load',()=>{if(gameActive){syncGameLandscape();gameFrame.focus();notifyGameFullscreen()}});
 document.addEventListener('fullscreenchange',notifyGameFullscreen);
 document.addEventListener('webkitfullscreenchange',notifyGameFullscreen);
+window.addEventListener('resize',syncGameLandscape,{passive:true});
+window.addEventListener('orientationchange',syncGameLandscape,{passive:true});
+window.visualViewport?.addEventListener('resize',syncGameLandscape,{passive:true});
+screen.orientation?.addEventListener?.('change',syncGameLandscape);
 window.addEventListener('message',event=>{
  if(!gameActive||event.origin!==location.origin||event.source!==gameFrame.contentWindow)return;
  if(event.data?.type==='sunborn-exit-game')leaveGame();
 });
+if(new URLSearchParams(location.search).get('play')==='1')launchGame(false);
 </script>
 </body>
 </html>
