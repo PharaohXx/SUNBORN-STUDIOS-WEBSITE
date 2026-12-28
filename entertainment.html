@@ -36,6 +36,14 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 @media(max-width:450px){.version{font-size:.82rem}.play-stage{min-height:570px}.feature-heading h2{font-size:1.36rem}.game-cover{padding:22px}.brand{font-size:.85rem}.brand span{font-size:.62rem}}
 @media(max-height:520px) and (orientation:landscape){.play-stage{aspect-ratio:16/9;min-height:unset}.game-cover{padding:22px}.cover-copy h2{font-size:2.5rem}.cover-copy p{font-size:1rem;margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Immersive game launch: the entire site disappears while the game is open. */
+body.game-active{overflow:hidden;overscroll-behavior:none;background:#020906}
+body.game-active>header,body.game-active>main,body.game-active>footer{display:none!important}
+#game-player{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#020906;z-index:9999;overflow:hidden}
+#game-player:fullscreen,#game-player:-webkit-full-screen{inset:0;width:100vw;height:100vh;height:100dvh;background:#020906}
+#game-player iframe{display:block;width:100%;height:100%;border:0;background:#020906;margin:0;padding:0}
+
 </style>
 </head>
 <body>
@@ -60,9 +68,9 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
         <div class="cover-copy"><p class="eyebrow">SUNEN · Children of the Sun</p><h2>Defend the<br>Last Light.</h2><p>Choose Montu, Jhaset, Heru or Isis. Master their abilities, survive Gebkha, and confront the forces of darkness.</p>
         <button class="button" type="button" id="play-game">▶ Play SUNBORN SAGAS</button></div>
       </div>
-      <iframe id="game-frame" hidden title="SUNBORN SAGAS 3.0.1 playable game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+      
     </div>
-    <div class="game-toolbar"><p>Keyboard, touch controls and compatible Xbox controllers.</p><a href="game/index.html" target="_blank" rel="noopener">Open full-page game ↗</a></div>
+    <div class="game-toolbar"><p>Keyboard, touch controls and compatible Xbox controllers.</p><a href="game/index.html" target="_blank" rel="noopener">Open in a separate game tab ↗</a></div>
     <p class="game-notes">For the best experience, use landscape on mobile. Game progress and leaderboard scores are stored locally on your device.</p>
     <noscript><p>Please enable JavaScript to play. Learn about SUNBORN SAGAS below.</p></noscript>
   </section>
@@ -107,15 +115,54 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
   </section>
 </main>
 <footer><div class="container footer-inner"><strong>SUNBORN STUDIOS</strong><span>© 2026 SUNBORN Studios. All rights reserved.</span><a href="mailto:info@sunbornstudios.net">info@sunbornstudios.net</a></div></footer>
+<section id="game-player" aria-label="SUNBORN SAGAS immersive game player" hidden><iframe id="game-frame" title="SUNBORN SAGAS 3.0.1 playable game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></section>
 <script>
-const playButton=document.getElementById('play-game'), gameFrame=document.getElementById('game-frame'),gameCover=document.getElementById('game-cover');
-playButton.addEventListener('click',()=>{
-  if(!gameFrame.getAttribute('src')){
-    gameFrame.src='game/index.html';
-    gameFrame.hidden=false;
-    gameCover.hidden=true;
-    gameFrame.addEventListener('load',()=>gameFrame.focus(),{once:true});
-  }
+const playButton=document.getElementById('play-game');
+const gamePlayer=document.getElementById('game-player');
+const gameFrame=document.getElementById('game-frame');
+let gameActive=false,previousScroll=0;
+function fullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function notifyGameFullscreen(){if(gameActive&&gameFrame.contentWindow)gameFrame.contentWindow.postMessage({type:'sunborn-fullscreen-state'},location.origin)}
+window.enterSunbornFullscreen=function(){
+ if(!gameActive||fullscreenElement())return Promise.resolve();
+ try{
+  const request=gamePlayer.requestFullscreen||gamePlayer.webkitRequestFullscreen;
+  if(!request)return Promise.resolve();
+  return Promise.resolve(request.call(gamePlayer)).catch(()=>{});
+ }catch{return Promise.resolve()}
+};
+window.exitSunbornFullscreen=function(){
+ const element=fullscreenElement();
+ if(!gameActive||!element||!(element===gamePlayer||gamePlayer.contains(element)))return Promise.resolve();
+ try{
+  const exit=document.exitFullscreen||document.webkitExitFullscreen;
+  return exit?Promise.resolve(exit.call(document)).catch(()=>{}):Promise.resolve();
+ }catch{return Promise.resolve()}
+};
+function launchGame(){
+ if(gameActive)return;
+ previousScroll=window.scrollY;
+ gameActive=true;
+ gamePlayer.hidden=false;
+ document.body.classList.add('game-active');
+ gameFrame.src='game/index.html';
+ // Request immediately in this real Play gesture, not after the frame loads.
+ window.enterSunbornFullscreen();
+}
+async function leaveGame(){
+ if(!gameActive)return;
+ await window.exitSunbornFullscreen();
+ gameActive=false;gameFrame.src='about:blank';gamePlayer.hidden=true;
+ document.body.classList.remove('game-active');
+ window.scrollTo(0,previousScroll);playButton.focus({preventScroll:true});
+}
+playButton.addEventListener('click',launchGame);
+gameFrame.addEventListener('load',()=>{if(gameActive){gameFrame.focus();notifyGameFullscreen()}});
+document.addEventListener('fullscreenchange',notifyGameFullscreen);
+document.addEventListener('webkitfullscreenchange',notifyGameFullscreen);
+window.addEventListener('message',event=>{
+ if(!gameActive||event.origin!==location.origin||event.source!==gameFrame.contentWindow)return;
+ if(event.data?.type==='sunborn-exit-game')leaveGame();
 });
 </script>
 </body>
