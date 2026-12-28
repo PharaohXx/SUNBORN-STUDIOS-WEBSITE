@@ -35,9 +35,9 @@ const touchBeforeSelect=selectHero;selectHero=function(id){const ok=touchBeforeS
 const expand=$('expandArena');if(expand)expand.onclick=()=>nativeFullscreen()?exitEmulator():enterEmulator();
 // A touch tap on the canvas is never a pause, even on browsers that emit legacy
 // MouseEvents for tap. PC left-click retains the original pause command.
-let lastTouchCanvas=-Infinity;
-c.addEventListener?.('pointerdown',e=>{if(e.pointerType==='touch')lastTouchCanvas=performance.now()});
-c.onclick=e=>{if(e.pointerType==='touch'||(performance.now()-lastTouchCanvas<700&&e.pointerType!=='mouse'))return;mousePause(e)};
+let lastTouchCanvas=-Infinity,lastMouseCanvas=-Infinity;
+c.addEventListener?.('pointerdown',e=>{if(e.pointerType==='touch')lastTouchCanvas=performance.now();else if(e.pointerType==='mouse')lastMouseCanvas=performance.now()});
+c.onclick=e=>{if(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||(performance.now()-lastTouchCanvas<900&&lastMouseCanvas<lastTouchCanvas))return;mousePause(e)};
 const jumpTouch=$('touchJump'),crouchTouch=$('touchCrouch');
 if(jumpTouch){jumpTouch.onpointerdown=e=>{if(mode==='play'){e.preventDefault();jump();}};jumpTouch.onclick=e=>{if(e.detail===0&&mode==='play')jump()}}
 let crouchPointer=null;
@@ -68,6 +68,7 @@ for(const id of ['staff','orb','block','punch']){
 }
 window.addEventListener('pointerup',e=>heldTouchActions.get(e.pointerId)?.(e,false));
 window.addEventListener('pointercancel',e=>heldTouchActions.get(e.pointerId)?.(e,true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseAllTouchActions()});
 function releaseAllTouchActions(){
  for(const [pointerId,finish] of [...heldTouchActions])finish({pointerId,preventDefault(){}},true);
 }
